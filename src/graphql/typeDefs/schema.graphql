@@ -1,0 +1,15 @@
+enum Role { USER ADMIN }
+type User { id: ID!, name: String!, email: String!, role: Role!, profile: Profile, createdAt: String! }
+type Profile { id: ID!, userId: ID!, bio: String!, avatarUrl: String! }
+type AuthPayload { token: String!, user: User! }
+type Query {
+  health: String!
+  me: User
+  users: [User!]!
+  profile: Profile
+}
+type Mutation {
+  register(name: String!, email: String!, password: String!): AuthPayload!
+  login(email: String!, password: String!): AuthPayload!
+  updateProfile(bio: String, avatarUrl: String): Profile!
+}
